@@ -22,6 +22,14 @@ python3 codex_catalog_adapter.py \
 
 `--export all` 导出全部 provider；默认 provider ID 为 `default`，可用 `--provider-id opencode-go` 指定。
 
+导出文件可以直接作为 Codex 的静态模型目录：在 profile 顶层把 `model_catalog_json` 指向该文件（替换掉原来的 `model_catalog_url` 或旧 catalog 路径），不需要运行服务：
+
+```toml
+model_catalog_json = "/path/to/opencode-go.json"  # 导出的文件，使用绝对路径
+```
+
+如果 profile 里已有 `model_catalog_url`，需删除，二者二选一。
+
 ### 配置文件（服务模式）
 
 最小配置只需 URL 和 token 环境变量，写入 `~/.config/codex-catalog-adapter/config.json`：
