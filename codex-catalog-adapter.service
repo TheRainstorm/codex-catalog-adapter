@@ -1,0 +1,23 @@
+[Unit]
+Description=Codex model catalog adapter
+Documentation=file://%h/Repo/codex-catalog-adapter/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+Environment=PYTHONUNBUFFERED=1
+Environment=PATH=%h/.local/bin:%h/.opencode/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=-%h/.config/codex-catalog-adapter/env
+ExecStart=/usr/bin/python3 %h/Repo/codex-catalog-adapter/codex_catalog_adapter.py --config %h/.config/codex-catalog-adapter/config.json
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=default.target

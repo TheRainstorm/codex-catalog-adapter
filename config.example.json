@@ -1,0 +1,8 @@
+{
+  "providers": {
+    "opencode-go": {
+      "url": "https://opencode.ai/inference/go/openai/v1/models",
+      "token_env": "OPENCODE_GO_API_KEY"
+    }
+  }
+}
